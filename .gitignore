@@ -1,0 +1,9 @@
+# macOS
+.DS_Store
+
+# local tooling / editor
+.claude/
+
+# local database from the archived guestbook backend
+archive/server/*.db
+archive/server/__pycache__/
