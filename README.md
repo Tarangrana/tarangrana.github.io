@@ -165,6 +165,36 @@ The images have a fixed height so the page doesn't jump as portrait and
 landscape paintings follow one another. Change `HOLD` and `GLIDE` at the top of
 `gallery.js` to alter the pace.
 
+## Hosting (GitHub Pages)
+
+The site is hosted from the repo root on the `main` branch — no build, no
+workflow, no `gh-pages` branch. GitHub Pages serves the files as they are.
+
+Settings → Pages → Source: **Deploy from a branch**, branch `main`, folder `/ (root)`.
+
+To publish a change:
+
+```bash
+git add -A
+git commit -m "what changed"
+git push
+```
+
+It goes live in under a minute.
+
+Two things that make it work:
+
+- **All paths are relative.** Nothing starts with `/`, so the site works at a
+  domain root, in a `/repo-name/` subpath, and from a local file. Verified by
+  serving it from a subdirectory — the pages, assets and the 3D import map all
+  still resolve.
+- **`.nojekyll`** stops GitHub running the files through Jekyll, which would
+  otherwise skip anything starting with an underscore and add build time for
+  nothing.
+
+The repo is about 9MB, mostly the Dragapult model (2.8MB), three.js (1.3MB) and
+the paintings (4.7MB). Well inside the Pages limits (100MB per file, 1GB repo).
+
 ## Favicon
 
 `assets/favicon.gif` is the tab icon, with PNG fallbacks generated from it.
