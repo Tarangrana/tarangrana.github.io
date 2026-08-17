@@ -58,6 +58,49 @@ hr.soft {
   border-top-color: #f0f0f0;
 }
 
+/* Page banner
+–––––––––––––––––––––––––––––––––––––––––––––––––– */
+
+/* A full-bleed strip of artwork above the header. It sits outside .container so
+   it can run edge to edge; the negative top margin cancels body's padding so it
+   reaches the very top of the window. */
+.page-banner {
+  position: relative;
+  height: 18rem;
+  margin: -2rem 0 3.5rem;
+  background-color: #fff;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+/* A white veil over the artwork, thickening towards the bottom. It knocks the
+   image back so it reads as a wash rather than a photo, and dissolves the hard
+   bottom edge into the page instead of cutting it off in a straight line. */
+.page-banner:after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(255,255,255,.45) 0%,
+    rgba(255,255,255,.58) 45%,
+    rgba(255,255,255,.88) 82%,
+    #fff 100%
+  );
+}
+
+/* Each banner is offset to keep its subject in the visible band — the strip is
+   much wider than it is tall, so most of the source image is cropped away. */
+.page-banner--forest {
+  background-image: url("../assets/banners/banner-forest.jpg");
+  background-position: center 55%;
+}
+
+.page-banner--totoro {
+  background-image: url("../assets/banners/banner-totoro.jpg");
+  background-position: center 43%;
+}
+
 /* Sections
 –––––––––––––––––––––––––––––––––––––––––––––––––– */
 
@@ -410,6 +453,11 @@ h6 {
 –––––––––––––––––––––––––––––––––––––––––––––––––– */
 
 @media (max-width: 550px) {
+  .page-banner {
+    height: 10rem;
+    margin-bottom: 2.5rem;
+  }
+
   .site-header nav {
     text-align: left;
     padding-top: 1.5rem;
