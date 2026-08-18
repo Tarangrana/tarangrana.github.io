@@ -101,6 +101,11 @@ hr.soft {
   background-position: center 43%;
 }
 
+.page-banner--pikachu {
+  background-image: url("../assets/banners/banner-pikachu.jpg");
+  background-position: center 45%;
+}
+
 /* Sections
 –––––––––––––––––––––––––––––––––––––––––––––––––– */
 
