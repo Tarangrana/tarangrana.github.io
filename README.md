@@ -13,6 +13,7 @@ Live at https://tarangrana.github.io — a React site drawn with
 | `app/src/components/ui/`, `app/src/lib/ink/` | Looseleaf components, added with the shadcn CLI |
 | `index.html`, `build/` | **Build output.** Never edit by hand. |
 | `assets/` | Paintings, banners, favicon, Kevin Sans font — served as they are |
+| `danphe/` | Build of Danphe (source in its own repo): `npx vite build --outDir <this repo>/danphe --emptyOutDir` |
 | `archive/` | Earlier versions of the game, unused |
 
 GitHub Pages serves the repo root as-is, so the built site is committed there.
