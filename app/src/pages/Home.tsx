@@ -2,7 +2,6 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Highlight } from "@/components/ui/highlight"
 import { Item, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@/components/ui/item"
-import { Mascot } from "@/components/ui/mascot"
 import { H1, H2, Lead, Muted, P } from "@/components/ui/typography"
 
 const EXPERIENCE = [
@@ -40,10 +39,14 @@ const SKILLS = {
 
 const ext = { target: "_blank", rel: "me noopener" }
 
+// The sticker beside the headline. To use your own, overwrite assets/sticker.png
+// with any PNG (a transparent background looks best). No rebuild needed.
+const STICKER = "./assets/sticker.png"
+
 export default function Home() {
   return (
     <>
-      <section className="flex items-center gap-8">
+      <section className="flex flex-col-reverse items-start gap-6 sm:flex-row sm:items-center sm:gap-8">
         <div className="flex flex-col items-start gap-5">
           <H1 rule={false}>
             I build things you can <Highlight>reach into</Highlight>.
@@ -65,7 +68,14 @@ export default function Home() {
             </Button>
           </div>
         </div>
-        <Mascot pose="wave" size={160} className="hidden shrink-0 sm:block" />
+        <img
+          src={STICKER}
+          alt=""
+          width={480}
+          height={480}
+          draggable={false}
+          className="hero-sticker ll-drop-sticker w-28 shrink-0 select-none sm:w-44"
+        />
       </section>
 
       <section className="flex flex-col gap-4">

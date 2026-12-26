@@ -73,7 +73,7 @@ export default function Projects() {
             <CardTitle>{p.name}</CardTitle>
             <CardDescription>{p.kind}</CardDescription>
           </CardHeader>
-          <CardContent className="grid gap-6 md:grid-cols-2">
+          <CardContent className={p.video ? "grid gap-6 md:grid-cols-2" : "grid gap-6"}>
             <div className="flex flex-col items-start gap-4">
               <div className="flex flex-wrap gap-2">
                 {p.stack.map((s) => (
