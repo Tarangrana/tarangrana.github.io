@@ -1306,3 +1306,20 @@ html {
     animation: none;
   }
 }
+
+/* The footer doodle walks the length of the line and turns around. */
+.doodle-walk {
+  animation: doodle-walk 22s linear infinite;
+}
+@keyframes doodle-walk {
+  0% { left: 0; transform: scaleX(1); }
+  49.9% { left: calc(100% - 3.5rem); transform: scaleX(1); }
+  50% { left: calc(100% - 3.5rem); transform: scaleX(-1); }
+  100% { left: 0; transform: scaleX(-1); }
+}
+/* GIFs can't be paused, so doodles step aside for people who turn off motion. */
+@media (prefers-reduced-motion: reduce) {
+  .doodle {
+    display: none !important;
+  }
+}

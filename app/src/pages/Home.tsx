@@ -1,5 +1,6 @@
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { Doodle } from "@/components/doodle"
 import { Highlight } from "@/components/ui/highlight"
 import { Item, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@/components/ui/item"
 import { H1, H2, Lead, Muted, P } from "@/components/ui/typography"
@@ -63,10 +64,14 @@ export default function Home() {
               <a href="#projects">See my projects</a>
             </Button>
             <Button asChild variant="outline">
-              <a href="https://github.com/Tarangrana" {...ext}>GitHub</a>
+              <a href="https://github.com/Tarangrana" {...ext}>
+                GitHub
+              </a>
             </Button>
             <Button asChild variant="outline">
-              <a href="https://www.linkedin.com/in/rana-tarang/" {...ext}>LinkedIn</a>
+              <a href="https://www.linkedin.com/in/rana-tarang/" {...ext}>
+                LinkedIn
+              </a>
             </Button>
           </div>
         </div>
@@ -100,17 +105,21 @@ export default function Home() {
 
       <section className="flex flex-col gap-4">
         <H2>Publications</H2>
-        <ItemGroup>
-          {PAPERS.map((p) => (
-            <Item key={p.title} variant="outline">
-              <ItemContent>
-                <ItemTitle>{p.title}</ItemTitle>
-                <Muted>{p.where}</Muted>
-                <ItemDescription>{p.who}</ItemDescription>
-              </ItemContent>
-            </Item>
-          ))}
-        </ItemGroup>
+        <div className="relative">
+          {/* stands on the line above the first paper */}
+          <Doodle name="publications" className="-top-16 right-4 w-20" />
+          <ItemGroup>
+            {PAPERS.map((p) => (
+              <Item key={p.title} variant="outline">
+                <ItemContent>
+                  <ItemTitle>{p.title}</ItemTitle>
+                  <Muted>{p.where}</Muted>
+                  <ItemDescription>{p.who}</ItemDescription>
+                </ItemContent>
+              </Item>
+            ))}
+          </ItemGroup>
+        </div>
       </section>
 
       <section className="flex flex-col gap-4">
@@ -136,9 +145,13 @@ export default function Home() {
       <section className="flex flex-col items-start gap-4">
         <H2>Contact</H2>
         <P>Open to co-op and internship work in XR, game development and AI. Email is the surest way to reach me.</P>
-        <Button asChild>
-          <a href="mailto:tarangrana48@gmail.com">tarangrana48@gmail.com</a>
-        </Button>
+        <div className="relative">
+          <Button asChild>
+            <a href="mailto:tarangrana48@gmail.com">tarangrana48@gmail.com</a>
+          </Button>
+          {/* waits beside the email button */}
+          <Doodle name="contact" className="-top-8 -right-24 w-20" />
+        </div>
       </section>
     </>
   )
