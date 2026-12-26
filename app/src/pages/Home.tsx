@@ -40,8 +40,10 @@ const SKILLS = {
 const ext = { target: "_blank", rel: "me noopener" }
 
 // The sticker beside the headline. To change it, overwrite assets/sticker.gif
-// with another GIF (a transparent background looks best). No rebuild needed.
+// with another GIF (a transparent background looks best), and assets/sticker-still.png
+// with a still copy for people who turn off motion. No rebuild needed.
 const STICKER = "./assets/sticker.gif"
+const STICKER_STILL = "./assets/sticker-still.png"
 
 export default function Home() {
   return (
@@ -68,14 +70,17 @@ export default function Home() {
             </Button>
           </div>
         </div>
-        <img
-          src={STICKER}
-          alt=""
-          width={500}
-          height={354}
-          draggable={false}
-          className="hero-sticker ll-drop-sticker w-36 shrink-0 select-none sm:w-52"
-        />
+        <picture className="shrink-0">
+          <source srcSet={STICKER_STILL} media="(prefers-reduced-motion: reduce)" />
+          <img
+            src={STICKER}
+            alt=""
+            width={500}
+            height={354}
+            draggable={false}
+            className="hero-sticker ll-drop-sticker w-36 select-none sm:w-52"
+          />
+        </picture>
       </section>
 
       <section className="flex flex-col gap-4">
