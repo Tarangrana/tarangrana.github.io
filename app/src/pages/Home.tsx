@@ -39,9 +39,9 @@ const SKILLS = {
 
 const ext = { target: "_blank", rel: "me noopener" }
 
-// The sticker beside the headline. To use your own, overwrite assets/sticker.png
-// with any PNG (a transparent background looks best). No rebuild needed.
-const STICKER = "./assets/sticker.png"
+// The sticker beside the headline. To change it, overwrite assets/sticker.gif
+// with another GIF (a transparent background looks best). No rebuild needed.
+const STICKER = "./assets/sticker.gif"
 
 export default function Home() {
   return (
@@ -71,10 +71,10 @@ export default function Home() {
         <img
           src={STICKER}
           alt=""
-          width={480}
-          height={480}
+          width={500}
+          height={354}
           draggable={false}
-          className="hero-sticker ll-drop-sticker w-28 shrink-0 select-none sm:w-44"
+          className="hero-sticker ll-drop-sticker w-36 shrink-0 select-none sm:w-52"
         />
       </section>
 
