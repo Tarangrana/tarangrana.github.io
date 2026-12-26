@@ -2,7 +2,6 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Highlight } from "@/components/ui/highlight"
 import { Item, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@/components/ui/item"
-import { Mascot } from "@/components/ui/mascot"
 import { H1, H2, Lead, Muted, P } from "@/components/ui/typography"
 
 const EXPERIENCE = [
@@ -40,10 +39,16 @@ const SKILLS = {
 
 const ext = { target: "_blank", rel: "me noopener" }
 
+// The sticker beside the headline. To change it, overwrite assets/sticker.gif
+// with another GIF (a transparent background looks best), and assets/sticker-still.png
+// with a still copy for people who turn off motion. No rebuild needed.
+const STICKER = "./assets/sticker.gif"
+const STICKER_STILL = "./assets/sticker-still.png"
+
 export default function Home() {
   return (
     <>
-      <section className="flex items-center gap-8">
+      <section className="flex flex-col-reverse items-start gap-6 sm:flex-row sm:items-center sm:gap-8">
         <div className="flex flex-col items-start gap-5">
           <H1 rule={false}>
             I build things you can <Highlight>reach into</Highlight>.
@@ -65,7 +70,17 @@ export default function Home() {
             </Button>
           </div>
         </div>
-        <Mascot pose="wave" size={160} className="hidden shrink-0 sm:block" />
+        <picture className="shrink-0">
+          <source srcSet={STICKER_STILL} media="(prefers-reduced-motion: reduce)" />
+          <img
+            src={STICKER}
+            alt=""
+            width={500}
+            height={354}
+            draggable={false}
+            className="hero-sticker ll-drop-sticker w-36 select-none sm:w-52"
+          />
+        </picture>
       </section>
 
       <section className="flex flex-col gap-4">
