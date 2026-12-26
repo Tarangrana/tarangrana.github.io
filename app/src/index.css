@@ -1307,25 +1307,9 @@ html {
   }
 }
 
-/* Rayquaza sits in the left margin, outside the 56rem content column. */
-.flyer {
-  left: max(0.5rem, calc((100vw - 56rem) / 2 - 12rem));
-}
-.flyer-img {
-  transform: translate(0, 12vh) scaleX(-1);
-  will-change: transform;
-}
-.flyer > img {
-  animation: flyer-bob 2.8s ease-in-out infinite alternate;
-}
-@keyframes flyer-bob {
-  from { translate: 0 0; }
-  to { translate: 0 -14px; }
-}
 /* GIFs can't be paused, so doodles step aside for people who turn off motion. */
 @media (prefers-reduced-motion: reduce) {
-  .doodle,
-  .flyer {
+  .doodle {
     display: none !important;
   }
 }

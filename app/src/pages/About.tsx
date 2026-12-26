@@ -38,10 +38,10 @@ export default function About() {
       </section>
 
       <section className="flex flex-col gap-4">
-        <div className="relative">
+        <div className="relative mt-12">
           <H2>Some things I've painted</H2>
           {/* stands on the line beside the heading */}
-          <Doodle name="about" className="right-4 bottom-1 w-14" />
+          <Doodle name="about" className="right-4 bottom-1 w-24" />
         </div>
         <Carousel opts={{ loop: true }} className="mx-10">
           <CarouselContent>

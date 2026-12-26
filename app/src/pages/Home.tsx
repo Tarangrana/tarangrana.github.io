@@ -105,21 +105,17 @@ export default function Home() {
 
       <section className="flex flex-col gap-4">
         <H2>Publications</H2>
-        <div className="relative">
-          {/* stands on the line above the first paper */}
-          <Doodle name="publications" className="right-6 bottom-[calc(100%+0.6rem)] w-24" />
-          <ItemGroup>
-            {PAPERS.map((p) => (
-              <Item key={p.title} variant="outline">
-                <ItemContent>
-                  <ItemTitle>{p.title}</ItemTitle>
-                  <Muted>{p.where}</Muted>
-                  <ItemDescription>{p.who}</ItemDescription>
-                </ItemContent>
-              </Item>
-            ))}
-          </ItemGroup>
-        </div>
+        <ItemGroup>
+          {PAPERS.map((p) => (
+            <Item key={p.title} variant="outline">
+              <ItemContent>
+                <ItemTitle>{p.title}</ItemTitle>
+                <Muted>{p.where}</Muted>
+                <ItemDescription>{p.who}</ItemDescription>
+              </ItemContent>
+            </Item>
+          ))}
+        </ItemGroup>
       </section>
 
       <section className="flex flex-col gap-4">
@@ -137,7 +133,11 @@ export default function Home() {
       </section>
 
       <section className="flex flex-col gap-2">
-        <H2>Education</H2>
+        <div className="relative">
+          <H2>Education</H2>
+          {/* naps on the line beside the heading */}
+          <Doodle name="education" className="right-6 bottom-1 w-24" />
+        </div>
         <P>Algoma University, Brampton — Bachelor of Computer Science (Honours), Co-op. GPA 4.0 / 4.0.</P>
         <Muted>Expected December 2027</Muted>
       </section>
