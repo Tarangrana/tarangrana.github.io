@@ -143,15 +143,15 @@ export default function Home() {
       </section>
 
       <section className="flex flex-col items-start gap-4">
-        <H2>Contact</H2>
-        <P>Open to co-op and internship work in XR, game development and AI. Email is the surest way to reach me.</P>
         <div className="relative">
-          <Button asChild>
-            <a href="mailto:tarangrana48@gmail.com">tarangrana48@gmail.com</a>
-          </Button>
-          {/* waves beside the email button */}
-          <Doodle name="contact" className="bottom-0 -right-28 w-24" />
+          <H2>Contact</H2>
+          {/* waves from beside the heading */}
+          <Doodle name="contact" className="bottom-0 left-full ml-3 w-16" />
         </div>
+        <P>Open to co-op and internship work in XR, game development and AI. Email is the surest way to reach me.</P>
+        <Button asChild>
+          <a href="mailto:tarangrana48@gmail.com">tarangrana48@gmail.com</a>
+        </Button>
       </section>
     </>
   )
