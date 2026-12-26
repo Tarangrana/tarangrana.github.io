@@ -16,6 +16,17 @@ const PROJECTS = [
     ],
   },
   {
+    name: "RoomWorks",
+    kind: "Mixed reality classroom camera planner · Canon Creative Pitch Award, Brampton AI Innovator Hackathon 2026",
+    stack: ["Unity 6", "Meta XR SDK", "MRUK", "FastAPI", "OpenAI API"],
+    points: [
+      "Scan a classroom in a Meta Quest 3 and label what matters: the boards, the lectern and the presenter desk.",
+      "Say what the class needs: a tool-calling AI agent turns it into small, checked edits using only features in Canon's AMLOS catalog, and asks back when something is unclear.",
+      "Virtual Canon cameras appear in the real room with live previews of what remote students would see. Move them, switch layouts, or just say \"make the board bigger\".",
+      "The same design opens on a laptop in 3D, with a review page that checks every item against AMLOS before IT approves it.",
+    ],
+  },
+  {
     name: "ManualXR",
     kind: "Mixed reality assembly guide · built at ThunderHacks 2026",
     stack: ["Unity", "Meta Quest", "Android AR"],
