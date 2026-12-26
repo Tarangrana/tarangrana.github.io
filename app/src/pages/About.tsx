@@ -1,5 +1,13 @@
-import { Carousel, CarouselContent, CarouselDots, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel"
+import {
+  Carousel,
+  CarouselContent,
+  CarouselDots,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel"
 import { Polaroid, PolaroidCaption, PolaroidImage } from "@/components/ui/polaroid"
+import { Doodle } from "@/components/doodle"
 import { H1, H2, Lead, Muted, P } from "@/components/ui/typography"
 
 const ART = [
@@ -30,12 +38,22 @@ export default function About() {
       </section>
 
       <section className="flex flex-col gap-4">
-        <H2>Some things I've painted</H2>
+        <div className="relative">
+          <H2>Some things I've painted</H2>
+          {/* stands on the line beside the heading */}
+          <Doodle name="about" className="right-4 bottom-1 w-20" />
+        </div>
         <Carousel opts={{ loop: true }} className="mx-10">
           <CarouselContent>
             {ART.map(([file, caption, alt]) => (
               <CarouselItem key={file} className="flex justify-center py-4 sm:basis-1/2 md:basis-1/3">
-                <a href={`./assets/art/${file}.jpg`} target="_blank" rel="noopener" draggable={false} className="select-none">
+                <a
+                  href={`./assets/art/${file}.jpg`}
+                  target="_blank"
+                  rel="noopener"
+                  draggable={false}
+                  className="select-none"
+                >
                   <Polaroid>
                     <PolaroidImage>
                       <img src={`./assets/art/${file}-thumb.jpg`} alt={alt} loading="lazy" draggable={false} />

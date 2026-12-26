@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { Doodle } from "@/components/doodle"
+import { Flyer } from "@/components/flyer"
 import { Separator } from "@/components/ui/separator"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Muted } from "@/components/ui/typography"
@@ -33,6 +33,7 @@ export default function App() {
 
   return (
     <>
+      <Flyer />
       <div className="banner" style={{ backgroundImage: `url(./assets/banners/banner-${PAGES[tab].banner}.jpg)` }} />
       <Tabs value={tab} onValueChange={(v) => (location.hash = v)} className="mx-auto max-w-4xl gap-10 px-5 pb-16">
         <header className="flex flex-wrap items-center justify-between gap-4">
@@ -52,11 +53,7 @@ export default function App() {
             <p.page />
           </TabsContent>
         ))}
-        <div className="relative">
-          {/* walks back and forth along the footer line */}
-          <Doodle name="footer" className="doodle-walk bottom-0 w-14" />
-          <Separator />
-        </div>
+        <Separator />
         <Muted>© {new Date().getFullYear()} Tarang Rana. Drawn with Looseleaf.</Muted>
       </Tabs>
     </>
