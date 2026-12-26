@@ -107,7 +107,7 @@ export default function Home() {
         <H2>Publications</H2>
         <div className="relative">
           {/* stands on the line above the first paper */}
-          <Doodle name="publications" className="-top-16 right-4 w-20" />
+          <Doodle name="publications" className="right-6 bottom-[calc(100%+0.6rem)] w-24" />
           <ItemGroup>
             {PAPERS.map((p) => (
               <Item key={p.title} variant="outline">
@@ -143,15 +143,15 @@ export default function Home() {
       </section>
 
       <section className="flex flex-col items-start gap-4">
-        <H2>Contact</H2>
-        <P>Open to co-op and internship work in XR, game development and AI. Email is the surest way to reach me.</P>
         <div className="relative">
-          <Button asChild>
-            <a href="mailto:tarangrana48@gmail.com">tarangrana48@gmail.com</a>
-          </Button>
-          {/* waits beside the email button */}
-          <Doodle name="contact" className="-top-8 -right-24 w-20" />
+          <H2>Contact</H2>
+          {/* waves from beside the heading */}
+          <Doodle name="contact" className="bottom-0 left-full ml-3 w-16" />
         </div>
+        <P>Open to co-op and internship work in XR, game development and AI. Email is the surest way to reach me.</P>
+        <Button asChild>
+          <a href="mailto:tarangrana48@gmail.com">tarangrana48@gmail.com</a>
+        </Button>
       </section>
     </>
   )

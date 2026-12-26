@@ -22,7 +22,7 @@ const PROJECTS = [
     points: [
       "Scan a classroom in a Meta Quest 3 and label what matters: the boards, the lectern and the presenter desk.",
       "Say what the class needs: a tool-calling AI agent turns it into small, checked edits using only features in Canon's AMLOS catalog, and asks back when something is unclear.",
-      "Virtual Canon cameras appear in the real room with live previews of what remote students would see. Move them, switch layouts, or just say \"make the board bigger\".",
+      'Virtual Canon cameras appear in the real room with live previews of what remote students would see. Move them, switch layouts, or just say "make the board bigger".',
       "The same design opens on a laptop in 3D, with a review page that checks every item against AMLOS before IT approves it.",
     ],
   },
@@ -81,8 +81,8 @@ export default function Projects() {
       </section>
       {PROJECTS.map((p, i) => (
         <div key={p.name} className="relative">
-          {/* peeks over the top of the last card */}
-          {i === PROJECTS.length - 1 && <Doodle name="projects" className="-top-14 right-8 w-20" />}
+          {/* flies over the top of the last card */}
+          {i === PROJECTS.length - 1 && <Doodle name="projects" className="right-6 bottom-[calc(100%-2rem)] w-36" />}
           <Card>
             <CardHeader>
               <CardTitle>{p.name}</CardTitle>
