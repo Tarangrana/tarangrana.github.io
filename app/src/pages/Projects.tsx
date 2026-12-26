@@ -5,6 +5,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { H1, Lead, List } from "@/components/ui/typography"
 
 // `video` names assets/videos/<video>.mp4, with <video>.jpg as its still frame.
+// `linkedin` is the number from a LinkedIn post URL (...ugcPost-<number>-...);
+// the post is embedded so its video plays on the card.
 const PROJECTS = [
   {
     name: "MINT",
@@ -17,6 +19,7 @@ const PROJECTS = [
   },
   {
     name: "RoomWorks",
+    linkedin: "7531876987095785472",
     kind: "Mixed reality classroom camera planner · Canon Creative Pitch Award, Brampton AI Innovator Hackathon 2026",
     stack: ["Unity 6", "Meta XR SDK", "MRUK", "FastAPI", "OpenAI API"],
     points: [
@@ -90,7 +93,7 @@ export default function Projects() {
               <CardTitle>{p.name}</CardTitle>
               <CardDescription>{p.kind}</CardDescription>
             </CardHeader>
-            <CardContent className={p.video ? "grid gap-6 md:grid-cols-2" : "grid gap-6"}>
+            <CardContent className={p.video || p.linkedin ? "grid gap-6 md:grid-cols-2" : "grid gap-6"}>
               <div className="flex flex-col items-start gap-4">
                 <div className="flex flex-wrap gap-2">
                   {p.stack.map((s) => (
@@ -112,6 +115,15 @@ export default function Projects() {
                   </Button>
                 )}
               </div>
+              {p.linkedin && (
+                <iframe
+                  className="video"
+                  src={`https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:${p.linkedin}?compact=1`}
+                  title={`${p.name} demo video on LinkedIn`}
+                  loading="lazy"
+                  allowFullScreen
+                />
+              )}
               {p.video && (
                 <video
                   className="video"
