@@ -79,10 +79,12 @@ export default function Projects() {
         <H1>Projects</H1>
         <Lead>Mixed reality and VR work built in Unity, plus one that runs much closer to the hardware.</Lead>
       </section>
-      {PROJECTS.map((p, i) => (
+      {PROJECTS.map((p) => (
         <div key={p.name} className="relative">
-          {/* flies over the top of the last card */}
-          {i === PROJECTS.length - 1 && <Doodle name="projects" className="right-6 bottom-[calc(100%-2rem)] w-36" />}
+          {/* flies over the gap between Snappy MR and Eyes of the Soul */}
+          {p.name === "Eyes of the Soul" && (
+            <Doodle name="projects" className="right-6 bottom-[calc(100%-2.5rem)] w-36" />
+          )}
           <Card>
             <CardHeader>
               <CardTitle>{p.name}</CardTitle>
