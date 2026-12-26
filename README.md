@@ -37,8 +37,9 @@ Add another Looseleaf component with
 ## Content
 
 - **Projects** are the `PROJECTS` array in `app/src/pages/Projects.tsx`. A
-  `video` is the number from a LinkedIn post URL (`...ugcPost-<number>-...`);
-  the post is embedded so its video plays on the page.
+  `video` names `assets/videos/<name>.mp4` (with `<name>.jpg` as its still
+  frame). A `linkedin` is the number from a LinkedIn post URL
+  (`...ugcPost-<number>-...`); the post is embedded so its video plays on the card.
 - **Paintings** are the `ART` array in `About.tsx`. Each needs
   `assets/art/<name>.jpg` (1400px) and `<name>-thumb.jpg` (700px):
 
