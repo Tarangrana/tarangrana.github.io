@@ -26,7 +26,6 @@ images the live site does.
 cd app
 npm install        # first time only
 npm run dev        # http://localhost:5173
-npm test           # rules of the pairs game
 npm run build      # rewrites ../index.html and ../build
 ```
 
@@ -47,4 +46,4 @@ Add another Looseleaf component with
   sips -Z 1400 -s format jpeg -s formatOptions 72 photo.jpg --out assets/art/name.jpg
   sips -Z 700  -s format jpeg -s formatOptions 65 photo.jpg --out assets/art/name-thumb.jpg
   ```
-- **The game** is `Play.tsx`; its rules live in `app/src/memory.ts`.
+- **Play** is `Play.tsx`, which links to the Danphe build.

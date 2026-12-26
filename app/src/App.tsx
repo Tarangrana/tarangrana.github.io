@@ -1,5 +1,6 @@
 import * as React from "react"
 
+import { Doodle } from "@/components/doodle"
 import { Separator } from "@/components/ui/separator"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Muted } from "@/components/ui/typography"
@@ -51,7 +52,11 @@ export default function App() {
             <p.page />
           </TabsContent>
         ))}
-        <Separator />
+        <div className="relative">
+          {/* walks back and forth along the footer line */}
+          <Doodle name="footer" className="doodle-walk bottom-0 w-14" />
+          <Separator />
+        </div>
         <Muted>© {new Date().getFullYear()} Tarang Rana. Drawn with Looseleaf.</Muted>
       </Tabs>
     </>
